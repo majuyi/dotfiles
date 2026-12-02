@@ -65,6 +65,16 @@ npm install -g --prefix ~/.local typescript@5 typescript-language-server pyright
 clangd comes with the Xcode command line tools. `tmux-256color` is used rather
 than `screen-256color` because only the former's terminfo advertises italics.
 
+Postgres, optional (only on a machine where a project needs it). The
+`pgstart`/`pgstop`/`pgstatus` aliases in `.zshrc` expect this exact version:
+
+```sh
+brew install postgresql@18 && brew link --force postgresql@18
+```
+
+`postgresql@18` is keg-only, so the force-link is what puts `psql` and `pg_ctl`
+on PATH; `brew unlink postgresql@18` undoes it. Nothing starts it at boot.
+
 ## Not included
 
 Runtime state — plugin installs, undo history, shada, caches. All regenerates.
