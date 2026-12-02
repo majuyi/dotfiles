@@ -181,12 +181,12 @@ export CLICOLOR=1
 # truecolor through fine; tell Claude Code to keep it.
 export CLAUDE_CODE_TMUX_TRUECOLOR=1
 
-# Postgres 17 (EnterpriseDB) no longer starts at boot: its LaunchDaemon was
-# disabled on 23 Nov 2026 with `launchctl disable system/postgresql-17`.
-# Start it by hand when a project needs it. The server stops at restart.
-alias pgstart='(cd /tmp && sudo -u postgres /Library/PostgreSQL/17/bin/pg_ctl -D /Library/PostgreSQL/17/data -l /Library/PostgreSQL/17/data/pg_ctl.log start)'
-alias pgstop='(cd /tmp && sudo -u postgres /Library/PostgreSQL/17/bin/pg_ctl -D /Library/PostgreSQL/17/data stop)'
-alias pgstatus='(cd /tmp && sudo -u postgres /Library/PostgreSQL/17/bin/pg_ctl -D /Library/PostgreSQL/17/data status)'
+# Postgres 18 from Homebrew (moved off EnterpriseDB 17 on 2 Dec 2026).
+# It runs as you, so no sudo, and nothing starts it at boot: start it by
+# hand when a project needs it. The server stops at restart.
+alias pgstart='pg_ctl -D /opt/homebrew/var/postgresql@18 -l /opt/homebrew/var/postgresql@18/server.log start'
+alias pgstop='pg_ctl -D /opt/homebrew/var/postgresql@18 stop'
+alias pgstatus='pg_ctl -D /opt/homebrew/var/postgresql@18 status'
 
 alias ls='ls -G'
 alias la='ls -A'
